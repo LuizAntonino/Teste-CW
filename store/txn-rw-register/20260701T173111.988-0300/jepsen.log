@@ -1,0 +1,202 @@
+2026-07-01 17:31:12,039{GMT}	INFO	[jepsen test runner] jepsen.core: Command line:
+lein run test -w txn-rw-register --bin "python C:\\Users\\luuha\\maelstrom-tool\\txn-node\\maelstrom_txn.py" --node-count 1 --time-limit 20 --rate 1000 --concurrency 2n --consistency-models read-uncommitted --availability total
+2026-07-01 17:31:12,076{GMT}	INFO	[jepsen test runner] jepsen.core: Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 1
+ :availability :total
+ :max-txn-length 4
+ :concurrency 2
+ :db
+ #object[maelstrom.db$db$reify__16612
+         "0x43bda665"
+         "maelstrom.db$db$reify__16612@43bda665"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "txn-rw-register"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x6ca95b1e" "2026-07-01T17:31:11.988-03:00"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15721
+         "0x7c305624"
+         "maelstrom.net$jepsen_net$reify__15721@7c305624"]
+ :client
+ #object[maelstrom.workload.txn_rw_register$client$reify__21357
+         "0x7b4fbedb"
+         "maelstrom.workload.txn_rw_register$client$reify__21357@7b4fbedb"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x73534675"
+         "java.util.concurrent.CyclicBarrier@73534675"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 1000.0
+ :checker
+ #object[jepsen.checker$compose$reify__11089
+         "0x550482aa"
+         "jepsen.checker$compose$reify__11089@550482aa"]
+ :argv
+ ("test"
+  "-w"
+  "txn-rw-register"
+  "--bin"
+  "python C:\\Users\\luuha\\maelstrom-tool\\txn-node\\maelstrom_txn.py"
+  "--node-count"
+  "1"
+  "--time-limit"
+  "20"
+  "--rate"
+  "1000"
+  "--concurrency"
+  "2n"
+  "--consistency-models"
+  "read-uncommitted"
+  "--availability"
+  "total")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16905@2b7b6f58"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16886@2dc4b58a"]})
+ :nodes ["n0"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "python C:\\Users\\luuha\\maelstrom-tool\\txn-node\\maelstrom_txn.py"
+ :generator
+ #object[jepsen.util.Forgettable
+         "0x36b6ce5d"
+         (jepsen.generator.TimeLimit
+          {:limit 20000000000,
+           :cutoff nil,
+           :gen (jepsen.generator.Any
+                 {:gens [(jepsen.generator.OnThreads
+                          {:f #{:nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x3fc261b7"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@3fc261b7"],
+                           :gen nil})
+                         (jepsen.generator.OnThreads
+                          {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x11101f62"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@11101f62"],
+                           :gen (jepsen.generator.Stagger
+                                 {:dt 2000000,
+                                  :next-time nil,
+                                  :gen ({:type :invoke,
+                                         :f :txn,
+                                         :value [[:r 8 nil] [:w 7 1] [:w 8 1]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:w 8 2]
+                                                 [:w 9 1]
+                                                 [:w 8 3]
+                                                 [:w 7 2]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:w 9 2]
+                                                 [:r 8 nil]
+                                                 [:w 8 4]
+                                                 [:r 9 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:r 8 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:r 9 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:w 7 3]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:w 9 3]
+                                                 [:r 8 nil]
+                                                 [:w 9 4]
+                                                 [:r 8 nil]]}
+                                        {:type :invoke,
+                                         :f :txn,
+                                         :value [[:w 8 5]]}
+                                        ...)})})]})})]
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15724
+         "0xb632594"
+         "maelstrom.net$jepsen_os$reify__15724@b632594"]
+ :time-limit 20
+ :workload :txn-rw-register
+ :consistency-models (:read-uncommitted)
+ :topology :grid}
+
+2026-07-01 17:31:12,691{GMT}	INFO	[jepsen node n0] maelstrom.net: Starting Maelstrom network
+2026-07-01 17:31:12,692{GMT}	INFO	[jepsen test runner] jepsen.db: Tearing down DB
+2026-07-01 17:31:12,693{GMT}	INFO	[jepsen test runner] jepsen.db: Setting up DB
+2026-07-01 17:31:12,694{GMT}	INFO	[jepsen node n0] maelstrom.service: Starting services: (lin-kv lin-tso lww-kv seq-kv)
+2026-07-01 17:31:12,696{GMT}	INFO	[jepsen node n0] maelstrom.db: Setting up n0
+2026-07-01 17:31:12,696{GMT}	INFO	[jepsen node n0] maelstrom.process: launching python C:\Users\luuha\maelstrom-tool\txn-node\maelstrom_txn.py []
+2026-07-01 17:31:13,706{GMT}	INFO	[jepsen node n0] maelstrom.net: Shutting down Maelstrom network
+2026-07-01 17:31:13,708{GMT}	WARN	[jepsen test runner] jepsen.core: Test crashed!
+java.io.IOException: A sintaxe do nome do arquivo, do nome do diretório ou do rótulo do volume está incorreta
+	at java.base/java.io.WinNTFileSystem.canonicalize0(Native Method)
+	at java.base/java.io.WinNTFileSystem.canonicalize(WinNTFileSystem.java:463)
+	at java.base/java.io.File.getCanonicalPath(File.java:626)
+	at maelstrom.process$start_node_BANG_.invokeStatic(process.clj:194)
+	at maelstrom.process$start_node_BANG_.invoke(process.clj:168)
+	at maelstrom.db$db$reify__16612.setup_BANG_(db.clj:34)
+	at jepsen.db$fn__11614$G__11608__11618.invoke(db.clj:12)
+	at jepsen.db$fn__11614$G__11607__11623.invoke(db.clj:12)
+	at clojure.core$partial$fn__5927.invoke(core.clj:2642)
+	at jepsen.control$on_nodes$fn__9552.invoke(control.clj:319)
+	at clojure.lang.AFn.applyToHelper(AFn.java:154)
+	at clojure.lang.AFn.applyTo(AFn.java:144)
+	at clojure.core$apply.invokeStatic(core.clj:667)
+	at clojure.core$with_bindings_STAR_.invokeStatic(core.clj:1990)
+	at clojure.core$with_bindings_STAR_.doInvoke(core.clj:1990)
+	at clojure.lang.RestFn.applyTo(RestFn.java:145)
+	at clojure.core$apply.invokeStatic(core.clj:671)
+	at clojure.core$bound_fn_STAR_$fn__5837.doInvoke(core.clj:2020)
+	at clojure.lang.RestFn.invoke(RestFn.java:411)
+	at clojure.core$mapv$fn__8565.invoke(core.clj:7059)
+	at clojure.lang.ArrayChunk.reduce(ArrayChunk.java:60)
+	at clojure.core.protocols$fn__8270.invokeStatic(protocols.clj:135)
+	at clojure.core.protocols$fn__8270.invoke(protocols.clj:123)
+	at clojure.core.protocols$fn__8229$G__8224__8238.invoke(protocols.clj:19)
+	at clojure.core.protocols$seq_reduce.invokeStatic(protocols.clj:31)
+	at clojure.core.protocols$fn__8262.invokeStatic(protocols.clj:74)
+	at clojure.core.protocols$fn__8262.invoke(protocols.clj:74)
+	at clojure.core.protocols$fn__8203$G__8198__8216.invoke(protocols.clj:13)
+	at clojure.core$reduce.invokeStatic(core.clj:6965)
+	at clojure.core$mapv.invokeStatic(core.clj:7050)
+	at clojure.core$mapv.invoke(core.clj:7050)
+	at jepsen.control$on_nodes.invokeStatic(control.clj:316)
+	at jepsen.control$on_nodes.invoke(control.clj:299)
+	at jepsen.control$on_nodes.invokeStatic(control.clj:304)
+	at jepsen.control$on_nodes.invoke(control.clj:299)
+	at jepsen.db$cycle_BANG_$fn__11802.invoke(db.clj:179)
+	at jepsen.db$cycle_BANG_.invokeStatic(db.clj:176)
+	at jepsen.db$cycle_BANG_.invoke(db.clj:162)
+	at jepsen.core$run_BANG_$fn__13912$fn__13915.invoke(core.clj:399)
+	at jepsen.core$run_BANG_$fn__13912.invoke(core.clj:398)
+	at jepsen.core$run_BANG_.invokeStatic(core.clj:396)
+	at jepsen.core$run_BANG_.invoke(core.clj:322)
+	at jepsen.cli$single_test_cmd$fn__15082.invoke(cli.clj:396)
+	at jepsen.cli$run_BANG_.invokeStatic(cli.clj:329)
+	at jepsen.cli$run_BANG_.invoke(cli.clj:258)
+	at maelstrom.core$_main.invokeStatic(core.clj:269)
+	at maelstrom.core$_main.doInvoke(core.clj:267)
+	at clojure.lang.RestFn.applyTo(RestFn.java:140)
+	at maelstrom.core.main(Unknown Source)
